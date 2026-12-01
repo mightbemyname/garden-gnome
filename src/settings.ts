@@ -83,9 +83,16 @@ function showGardenOptions(describeGarden: GardenStatus) {
     upgradeOrder.forEach((upgrade, index) => {
       const row = list.insertRow();
       row.insertCell().textContent = (index + 1) + ".";
+      const unlocked = Boolean(Game.HasUnlocked(upgrade));
+      const status = row.insertCell();
+      status.textContent = unlocked ? "✓" : "○";
+      status.setAttribute("aria-label", unlocked ? "Unlocked" : "Locked");
+      status.title = unlocked ? "Unlocked" : "Locked";
+      status.style.textAlign = "center";
       const name = row.insertCell();
       name.textContent = upgrade;
       name.style.padding = "0 1em 0 0.5em";
+      if (unlocked) name.style.opacity = "0.75";
 
       for (const step of [-1, 1]) {
         const label = step === -1 ? "Move up" : "Move down";
