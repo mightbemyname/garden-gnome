@@ -35,7 +35,6 @@ declare global {
     HasUnlocked: (what: string) => number;
     hasBuff: (buffName: string) => boolean;
     onMenu: string;
-    UpdateMenu: () => void;
     registerMod: (id: string, mod: {
       init: () => void;
       save?: () => string;

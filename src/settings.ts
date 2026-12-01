@@ -75,18 +75,17 @@ function showGardenOptions() {
   }
 
   section.append(heading, automationRow, instructions, list);
-  menu.append(section);
   showUpgradeOrder();
+  menu.append(section);
 }
 
 export function installOptionsSection() {
-  // Cookie Clicker rebuilds the Options menu when it opens or refreshes.
-  const updateMenu = Game.UpdateMenu;
-  Game.UpdateMenu = function (...args) {
-    const result = updateMenu.apply(this, args);
-    showGardenOptions();
-    return result;
-  };
+  const menu = document.getElementById("menu");
+  if (!menu) return;
+  // Watch the menu HTML. CCSE rewrites Game.UpdateMenu from its source text,
+  // which would strip the closed-over variables from a wrapper function.
+  const observer = new MutationObserver(showGardenOptions);
+  observer.observe(menu, { childList: true });
   showGardenOptions();
 }
 
