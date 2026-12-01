@@ -2,7 +2,7 @@
 
 ## Overview
 
-Garden Gnome automates the [Cookie Clicker](https://orteil.dashnet.org/cookieclicker/) Garden minigame. It strategically plants and harvests crops to unlock all garden seeds and associated upgrades efficiently. The mod runs automatically after each garden tick with no UI or configuration.
+Garden Gnome automates the [Cookie Clicker](https://orteil.dashnet.org/cookieclicker/) Garden minigame. It strategically plants and harvests crops to unlock all garden seeds and associated upgrades efficiently. Open **Options → Garden Gnome** to pause automation or change the order in which upgrade drops are pursued. Settings are saved with your game.
 
 **The mod takes full control of the garden.** Any plant not matching the current strategy will be removed. Do not plant manually while the mod is active.
 
@@ -14,7 +14,7 @@ Copy this code and save it as a bookmark. Paste it in the URL section. Click the
 
 ```javascript
 javascript: (function () {
-  Game.LoadMod("https://bdunks.github.io/garden-gnome/gardenGnome.js");
+  Game.LoadMod("https://mightbemyname.github.io/garden-gnome/gardenGnome.js");
 })();
 ```
 
@@ -53,7 +53,6 @@ These are things that may look wrong but are working as intended.
 
 ## Known Limitations
 
-- **No UI/Config:** No UI integration, alerts, or configuration options.
 - **Two-Parent Mutation Restart:** Waits for full plot decay before restarting two-parent mutations. Single-parent mutations are optimized to detect dead-end states each tick, but two-parent mutations are not.
 - **No State Persistence:** The current target is remembered in-memory but cleared on page refresh.  This shouldn't matter because the target selection is deterministic and the mod is stable.
 - **No Cookie Balance Check:** Continues planting attempts regardless of cookie balance, which may result in incomplete layouts if short on cookies.  You should enable this mod when you're running with a healthy balance.
@@ -85,7 +84,16 @@ Garden Gnome is **feature complete** for its main goal: unlocking all seeds and 
 
 ## Development
 
-To run and test locally:
+The readable TypeScript source is under `src/`. To build the bookmarklet/userscript file, run:
+
+```sh
+npm ci
+npm run build
+```
+
+Vite writes the bundled `dist/gardenGnome.js`. The workflow in `.github/workflows/publish-mod.yml` runs this build on pushes to `main` and deploys `dist/` to GitHub Pages. Once Pages deployment is enabled and the workflow completes, the published file is available at `https://mightbemyname.github.io/garden-gnome/gardenGnome.js`.
+
+For local development and smoke testing:
 
 - Run `npm run dev`
 - Add the dev userscript (`./userscripts/gardenGnome.user.dev.js`) to your userscript manager (e.g., Tampermonkey).

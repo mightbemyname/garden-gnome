@@ -34,7 +34,13 @@ declare global {
     Has: (thing: string) => boolean;
     HasUnlocked: (what: string) => number;
     hasBuff: (buffName: string) => boolean;
-    registerMod: (id: string, mod: Record<string, () => void>) => void;
+    onMenu: string;
+    UpdateMenu: () => void;
+    registerMod: (id: string, mod: {
+      init: () => void;
+      save?: () => string;
+      load?: (data: string) => void;
+    }) => void;
     registerHook: (id: string, hook: () => void) => void;
   }
 

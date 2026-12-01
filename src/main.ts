@@ -1,9 +1,7 @@
 import Logger from "./logger.js";
 
 import init from "./init.js";
-// Placeholders:
-// import load from './load.js';
-// import save from './save.js';
+import { loadSettings, saveSettings } from "./settings";
 
 import "./devHelpers";
 
@@ -11,8 +9,8 @@ Logger.setLevel("info");
 
 const GardenGnome = {
   init,
-  // load,
-  // save,
+  load: loadSettings,
+  save: saveSettings,
 };
 
 if (typeof Steam !== "undefined") {

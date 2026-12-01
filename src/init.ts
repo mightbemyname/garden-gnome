@@ -1,5 +1,6 @@
 import gnomeChores from "./gnome";
 import { minigame } from "./utils";
+import { automationEnabled, installOptionsSection } from "./settings";
 
 let lastGardenNextStep = 0;
 
@@ -15,7 +16,7 @@ const checkGardenTick = () => {
 };
 
 const logicLoopHook = () => {
-  if (!minigame) return;
+  if (!automationEnabled || !minigame) return;
   if (checkGardenTick()) {
     gnomeChores();
   }
@@ -23,4 +24,5 @@ const logicLoopHook = () => {
 
 export default function init() {
   Game.registerHook("logic", logicLoopHook);
+  installOptionsSection();
 }

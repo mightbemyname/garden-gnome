@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Garden Gnome
-// @description  Automate common garden tasks.
+// @description  Automate the Cookie Clicker garden. Configure in Options > Garden Gnome.
 // @match        https://orteil.dashnet.org/cookieclicker/*
 // @icon         https://cookieclicker.wiki.gg/images/e/e5/Harvest_all.png
 // @grant        unsafeWindow
@@ -14,7 +14,7 @@ const readyCheck = setInterval(() => {
     typeof Game.ready !== "undefined" &&
     Game.ready
   ) {
-    Game.LoadMod("https://bdunks.github.io/garden-gnome/gardenGnome.js");
+    Game.LoadMod("https://mightbemyname.github.io/garden-gnome/gardenGnome.js");
     clearInterval(readyCheck);
   }
 }, 1000);

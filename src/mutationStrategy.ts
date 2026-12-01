@@ -1,5 +1,6 @@
 import { minigame } from "./utils";
 import { MUTATION_CONFIGS, GARDEN_UPGRADES } from "./data";
+import { upgradeOrder } from "./settings";
 import { getTileInfo } from "./tile";
 import {
   getExpectedPlantForLayoutTile,
@@ -68,7 +69,7 @@ const sortUnlockables = (a: string, b: string) => {
  *  - `notUnlockableSeeds`: Seeds not yet unlocked, and whose parent plants are not yet unlocked.
  */
 export const getSeedStatus = () => {
-  const unlockableUpgrades = GARDEN_UPGRADES.filter(
+  const unlockableUpgrades = upgradeOrder.filter(
     (u) => !Game.HasUnlocked(u)
   );
 
@@ -140,7 +141,7 @@ export const getCurrentTarget = (): string | undefined => {
     nextTarget = unlockableSeeds[0];
   } else if (unlockableUpgrades.length > 0) {
     noUnlockables = false;
-    nextTarget = unlockableUpgrades[0]; // First available upgrade (order based on GARDEN_UPGRADES)
+    nextTarget = unlockableUpgrades[0]; // First available upgrade in the configured order
   } else {
     if (!noUnlockables) {
       noUnlockables = true;
