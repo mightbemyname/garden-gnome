@@ -2,7 +2,7 @@
 
 ## Overview
 
-Garden Gnome automates the [Cookie Clicker](https://orteil.dashnet.org/cookieclicker/) Garden minigame. It strategically plants and harvests crops to unlock all garden seeds and associated upgrades efficiently. Open **Options → Garden Gnome** to pause automation or change the order in which upgrade drops are pursued. Settings are saved with your game.
+Garden Gnome automates the [Cookie Clicker](https://orteil.dashnet.org/cookieclicker/) Garden minigame. It strategically plants and harvests crops to unlock all garden seeds and associated upgrades efficiently. Open **Options → Garden Gnome** to see the current task and unlock counts, pause automation, control automatic sacrifice, or change the order of upgrade drops. Settings are saved with your game.
 
 **The mod takes full control of the garden.** Any plant not matching the current strategy will be removed. Do not plant manually while the mod is active.
 
@@ -28,7 +28,7 @@ For automatic loading, use a [userscript](https://en.wikipedia.org/wiki/Userscri
 - **Strategic Planting:** Uses layouts optimized for single-parent and multi-parent mutations, following the wiki's [Mutation Setups](https://cookieclicker.fandom.com/wiki/Garden#Mutation_Setups). Layouts adjust dynamically to garden level.
 - **Synchronized Growth:** Synchronizes planting times so parent plants mature together, maximizing mutation windows.
 - **Soil Optimization:** Switches between Fertilizer (faster growth) and Wood Chips (better mutation odds) based on plant maturity.
-- **Auto Sacrifice:** Sacrifices the garden after all seeds and upgrades are unlocked for 10 sugar lumps, then continues the cycle.
+- **Auto Sacrifice:** When both automation and sacrifice are enabled, sacrifices the garden for 10 sugar lumps after all seeds and upgrades are unlocked, then continues the cycle. Turn off **Sacrifice Garden when complete** to keep the completed garden.
 
 ## Expected Behaviors
 

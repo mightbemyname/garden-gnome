@@ -119,9 +119,13 @@ export const getSeedStatus = () => {
   };
 };
 
-// Track if there are no more unlockables to prevent repeated calculations
-let noUnlockables = false;
 let currentTarget: string | undefined;
+
+// Options can preview the same target without changing which seed we're pursuing.
+export function previewTarget({ unlockableSeeds, unlockableUpgrades } = getSeedStatus()) {
+  if (currentTarget && unlockableSeeds.includes(currentTarget)) return currentTarget;
+  return unlockableSeeds[0] ?? unlockableUpgrades[0];
+}
 
 /**
  * Determines the next prioritized target (seed or upgrade) to aim for.
@@ -133,37 +137,7 @@ let currentTarget: string | undefined;
  *          or `undefined` if all seeds and upgrades are unlocked or no suitable target is found.
  */
 export const getCurrentTarget = (): string | undefined => {
-  const { unlockableSeeds, unlockableUpgrades } = getSeedStatus();
-  let nextTarget: string | undefined;
-
-  if (unlockableSeeds.length > 0) {
-    noUnlockables = false;
-    nextTarget = unlockableSeeds[0];
-  } else if (unlockableUpgrades.length > 0) {
-    noUnlockables = false;
-    nextTarget = unlockableUpgrades[0]; // First available upgrade in the configured order
-  } else {
-    if (!noUnlockables) {
-      noUnlockables = true;
-    }
-    nextTarget = undefined;
-  }
-
-  // Logic to prevent switching targets prematurely:
-  // If we have a potential new target (`nextTarget`),
-  // but we were already working on a target (`currentTarget`),
-  // and that `currentTarget` is *still* in the list of unlockable seeds,
-  // then stick with the `currentTarget`.
-  if (
-    nextTarget !== currentTarget && // Only consider switching if the target *would* change
-    currentTarget && // Only if we had a previous target
-    unlockableSeeds.includes(currentTarget) // And that previous target is still valid to pursue
-  ) {
-    nextTarget = currentTarget; // Keep the old target
-  }
-
-  // Update the current target state in memory
-  currentTarget = nextTarget;
+  currentTarget = previewTarget();
   return currentTarget;
 };
 

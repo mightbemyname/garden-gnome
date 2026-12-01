@@ -86,6 +86,7 @@ declare global {
   interface GamePlant {
     id: number;
     key: string;
+    name: string;
     unlocked: number;
     mature: number;
     ageTick: number;

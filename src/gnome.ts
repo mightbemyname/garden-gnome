@@ -1,4 +1,5 @@
 import { minigame } from "./utils";
+import { automationEnabled, sacrificeEnabled } from "./settings";
 
 import {
   getCurrentTarget,
@@ -134,9 +135,9 @@ const canAnyTileMutate = (plotData: PlotData): boolean => {
  * @param target - The current mutation or upgrade target, used to determine harvesting strategy.
  */
 const processPlot = (plotData: PlotData, target?: string) => {
-  // Sacrafice the garden if all seeds are unlocked && all upgrades are unlocked (i.e., upgrade target),
+  // Preserve the completed garden unless both automation and sacrifice are enabled.
   if (minigame.plantsUnlockedN === minigame.plantsN && !target) {
-    minigame.convert();
+    if (automationEnabled && sacrificeEnabled) minigame.convert();
     return;
   }
   // Check for mutation potential FIRST
